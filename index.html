@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Farel & Nadya | Scrapbook Invitation</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Caveat (Handwriting), Playfair Display (Serif Editorial), Plus Jakarta Sans (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        hand: ['"Caveat"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        paper: '#F4EFE6',
+                        sage: '#7D8F7B',
+                        'sage-dark': '#5F705D',
+                        terracotta: '#C87D65',
+                        'terracotta-dark': '#A8614B',
+                        ink: '#2F2D2A',
+                        muted: '#6E6860',
+                        note: '#FDF2C8',
+                        'note-pink': '#FBE4E4',
+                        'note-sage': '#E5EFE3',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background tekstur kertas grid/dotted lembut */
+        .bg-grid-paper {
+            background-color: #FAF7F2;
+            background-image: 
+                linear-gradient(to right, rgba(125, 143, 123, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(125, 143, 123, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .bg-dot-paper {
+            background-color: #F4EFE6;
+            background-image: radial-gradient(rgba(125, 143, 123, 0.28) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        /* Efek selotip transparan (Washi Tape) */
+        .washi-tape {
+            position: absolute;
+            height: 24px;
+            width: 96px;
+            opacity: 0.78;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+            z-index: 20;
+            backdrop-filter: blur(1px);
+            clip-path: polygon(
+                0% 5%, 3% 0%, 97% 2%, 100% 8%, 
+                98% 92%, 100% 98%, 2% 100%, 0% 92%
+            );
+        }
+
+        .washi-sage {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(125, 143, 123, 0.65),
+                rgba(125, 143, 123, 0.65) 8px,
+                rgba(155, 173, 153, 0.65) 8px,
+                rgba(155, 173, 153, 0.65) 16px
+            );
+        }
+
+        .washi-terracotta {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(200, 125, 101, 0.65),
+                rgba(200, 125, 101, 0.65) 8px,
+                rgba(222, 160, 140, 0.65) 8px,
+                rgba(222, 160, 140, 0.65) 16px
+            );
+        }
+
+        .washi-cream {
+            background: rgba(235, 224, 200, 0.8);
+            border: 1px solid rgba(180, 165, 140, 0.25);
+        }
+
+        /* Bingkai Polaroid Natural */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 0 12px 24px -8px rgba(47, 45, 42, 0.16), 0 4px 8px -4px rgba(47, 45, 42, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.02) !important;
+            box-shadow: 0 20px 30px -10px rgba(47, 45, 42, 0.22);
+            z-index: 30;
+        }
+
+        /* Efek Sticky Note dengan lipatan bayangan */
+        .sticky-note {
+            position: relative;
+            box-shadow: 0 10px 20px -10px rgba(47, 45, 42, 0.18);
+        }
+
+        /* Animasi Ken Burns lembut pada foto cover agar terasa hidup */
+        @keyframes kenBurnsSlow {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.045); }
+            100% { transform: scale(1); }
+        }
+        .ken-burns {
+            animation: kenBurnsSlow 12s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Efek Polaroid Hero di Cover dengan depth layering & bayangan dalam */
+        .cover-polaroid-card {
+            background: #FFFFFF;
+            padding: 12px 12px 18px 12px;
+            box-shadow:
+                0 28px 50px -14px rgba(47, 45, 42, 0.28),
+                0 12px 22px -8px rgba(47, 45, 42, 0.16),
+                0 2px 6px rgba(47, 45, 42, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            transform: rotate(1.5deg);
+        }
+
+        /* Lapisan kertas cardstock / backing layer di belakang polaroid */
+        .cover-backing-layer {
+            background: #DCE3DA;
+            box-shadow:
+                0 18px 34px -14px rgba(47, 45, 42, 0.20),
+                0 4px 10px rgba(47, 45, 42, 0.08);
+            transform: rotate(-2.5deg);
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasi untuk Polaroid cards */
+        @keyframes polaroidFloat {
+            0%, 100% { transform: translateY(0) rotate(var(--rotate, 0deg)); }
+            50% { transform: translateY(-10px) rotate(var(--rotate, 0deg)); }
+        }
+        
+        .polaroid:hover {
+            animation: polaroidFloat 2s ease-in-out infinite;
+        }
+
+        /* Animasi fade in dari bawah untuk text */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animasi fade in dari kiri */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Animasi fade in dari kanan */
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Animasi scale bounce */
+        @keyframes scaleBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Animasi untuk sticky notes */
+        @keyframes stickyNoteReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(var(--rotate, 0deg));
+            }
+        }
+
+        /* Animasi untuk countdown boxes */
+        @keyframes countdownPulse {
+            0%, 100% { transform: scale(1) rotate(var(--rotate, 0deg)); }
+            50% { transform: scale(1.05) rotate(var(--rotate, 0deg)); }
+        }
+
+        /* Animasi untuk washi tape */
+        @keyframes tapeSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px) rotate(var(--rotate, 0deg));
+            }
+            to {
+                opacity: 0.78;
+                transform: translateX(0) rotate(var(--rotate, 0deg));
+            }
+        }
+
+        /* Class untuk animasi */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-fade-in-left {
+            animation: fadeInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-fade-in-right {
+            animation: fadeInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-scale-bounce {
+            animation: scaleBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .animate-sticky-note {
+            animation: stickyNoteReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-countdown {
+            animation: countdownPulse 2s ease-in-out infinite;
+        }
+
+        /* Delay untuk stagger effect */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+
+        /* Lingkaran spidol merah di tanggal kalender */
+        .marker-circle {
+            position: relative;
+            z-index: 1;
+        }
+        .marker-circle::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border: 2.5px solid #C84B31;
+            border-radius: 52% 48% 55% 45% / 48% 56% 44% 52%;
+            transform: rotate(-8deg);
+            animation: drawCircle 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes drawCircle {
+            0% { transform: rotate(-8deg) scale(1); }
+            100% { transform: rotate(-4deg) scale(1.06); }
+        }
+
+        /* Animasi putar piringan musik */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: spinSlow 6s linear infinite;
+        }
+
+        /* Custom scrollbar lembut */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8BDB0;
+            border-radius: 9999px;
+        }
+
+        /* Floating Animation untuk Logo Footer */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="bg-dot-paper text-ink font-sans antialiased selection:bg-sage/30 overflow-x-hidden">
+
+    <!-- Container Utama: Full width di HP, bingkai buku jurnal terpusat di Desktop -->
+    <div class="relative mx-auto w-full max-w-[460px] min-h-screen bg-grid-paper shadow-[0_0_50px_rgba(47,45,42,0.12)] overflow-x-clip pb-20">
+
+        <!-- ===================================================== -->
+        <!-- 1. HALAMAN SAMPUL (COVER MODAL - HERO FOCAL PHOTO)    -->
+        <!-- ===================================================== -->
+        <div id="cover-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-dot-paper transition-all duration-700 ease-in-out">
+            <div class="relative w-full max-w-[480px] h-[100dvh] bg-grid-paper shadow-2xl flex flex-col items-center justify-between px-5 py-5 sm:py-6 overflow-hidden">
+
+                <!-- Dekorasi Sudut Luar Cover (tidak menutupi foto) -->
+                <div class="washi-tape washi-sage -top-2 left-6 -rotate-6 opacity-70 pointer-events-none"></div>
+                <div class="washi-tape washi-terracotta top-3 -right-5 rotate-12 opacity-70 pointer-events-none"></div>
+
+                <!-- Header Atas Ringkas -->
+                <header class="text-center z-10 shrink-0 pt-1">
+                    <p class="text-[10px] uppercase tracking-[0.28em] text-sage-dark font-semibold">The Wedding Scrapbook</p>
+                    <p class="font-hand text-xl text-terracotta font-semibold leading-none mt-0.5">Save Our Date • 18.07.2027</p>
+                </header>
+
+                <!-- FOKUS UTAMA: Bingkai Polaroid Besar dengan Depth Layering -->
+                <div id="cover-tilt-wrapper" class="relative flex items-center justify-center my-auto w-full py-2 z-10">
+                    <!-- Ilustrasi Floral Garis Tipis di Belakang Tepi Kertas -->
+                    <svg class="absolute -left-3 -bottom-4 w-28 h-28 text-sage/35 pointer-events-none -rotate-12" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                        <path d="M20 110 C 35 75, 50 45, 78 15" />
+                        <path d="M46 65 C 28 58, 22 42, 34 36 C 46 38, 50 52, 46 65 Z" />
+                        <path d="M56 48 C 72 44, 84 52, 82 64 C 70 64, 60 58, 56 48 Z" />
+                        <path d="M35 84 C 18 80, 12 68, 22 60 C 32 62, 38 72, 35 84 Z" />
+                        <circle cx="78" cy="15" r="3" fill="currentColor" opacity="0.5"/>
+                    </svg>
+
+                    <div class="relative w-[82vw] max-w-[330px] sm:max-w-[355px]">
+                        <!-- Backing Layer Kertas Cardstock Sage Lembut (-2.5deg) -->
+                        <div class="cover-backing-layer absolute inset-0 rounded-[4px] border border-sage/20"></div>
+
+                        <!-- Kartu Polaroid Utama (+1.5deg) -->
+                        <div id="cover-polaroid" class="cover-polaroid-card relative rounded-[3px] border border-ink/5">
+                            <!-- Washi Tape di sudut luar atas (tidak menyentuh permukaan foto) -->
+                            <div class="washi-tape washi-terracotta -top-3.5 left-1/2 -translate-x-1/2 -rotate-2 w-24 h-5"></div>
+
+                            <!-- Klip Kertas SVG di tepi kanan atas bingkai putih -->
+                            <svg class="absolute -top-5 -right-2 w-6 h-9 text-sage-dark drop-shadow-sm z-30 rotate-12 pointer-events-none" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                <path d="M18 10V30C18 33.866 14.866 37 11 37C7.13401 37 4 33.866 4 30V8C4 5.23858 6.23858 3 9 3C11.7614 3 14 5.23858 14 8V28C14 29.6569 12.6569 31 11 31C9.34315 31 8 29.6569 8 28V12"/>
+                            </svg>
+
+                            <!-- Area Foto Portrait Dominan (Jernih, Tanpa Overlay Gelap) -->
+                            <div class="w-full aspect-[4/5] max-h-[52dvh] overflow-hidden rounded-[2px] bg-paper ring-1 ring-black/5">
+                                <img
+                                    src="images/cover.webp"
+                                    alt="Farel & Nadya Prewedding"
+                                    class="w-full h-full object-cover object-top ken-burns brightness-[1.03] contrast-[1.04] saturate-[1.06]"
+                                    onerror="this.src='https://placehold.co/600x750/EAE3D7/5F705D?text=Farel+%26+Nadya'"
+                                >
+                            </div>
+
+                            <!-- Strip Bawah Polaroid: Nama Pasangan & Cap Pos Tanggal -->
+                            <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                                <div>
+                                    <h1 class="font-hand text-[32px] leading-none font-bold text-ink tracking-tight">Farel & Nadya</h1>
+                                    <p class="font-serif italic text-[11px] text-muted mt-0.5">Minggu, 18 Juli 2027</p>
+                                </div>
+                                <!-- Stempel Cap Pos Mini Elegan -->
+                                <div class="w-12 h-12 rounded-full border border-dashed border-terracotta/70 flex flex-col items-center justify-center text-terracotta -rotate-12 shrink-0 bg-cream/60">
+                                    <span class="text-[7px] font-bold tracking-widest uppercase">Save</span>
+                                    <span class="text-[8px] font-mono font-bold leading-tight">18.07</span>
+                                    <span class="text-[7px] font-bold tracking-widest">2027</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area Bawah Cover: Sapaan Tamu Dinamis & Tombol Buka -->
+                <div class="w-full text-center space-y-2.5 z-10 shrink-0 pb-1">
+                    <div class="inline-block bg-note/95 px-5 py-2 rounded-[3px] shadow-sm transform -rotate-1 border border-ink/10 max-w-[92%]">
+                        <p class="text-[9px] uppercase tracking-[0.18em] text-muted mb-0.5">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                        <p id="guest-name" class="font-serif font-bold text-base text-ink truncate">Tamu Undangan</p>
+                    </div>
+
+                    <div>
+                        <button id="open-invitation-btn" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark active:scale-95 text-white font-semibold text-sm px-8 py-3 rounded-full shadow-lg shadow-terracotta/30 transition-all cursor-pointer">
+                            <i data-lucide="book-open-heart" class="w-4 h-4"></i>
+                            <span>Buka Undangan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- 9a. TOMBOL AUDIO MELAYANG (POJOK KANAN ATAS)          -->
+        <!-- ===================================================== -->
+        <button id="audio-toggle" aria-label="Putar atau jeda musik" class="fixed top-4 right-4 z-40 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md border border-sage/30 shadow-md flex items-center justify-center text-sage-dark hover:scale-105 active:scale-95 transition-all hidden">
+            <i id="audio-icon" data-lucide="disc-3" class="w-5 h-5 spin-slow"></i>
+        </button>
+
+        <!-- ===================================================== -->
+        <!-- 2. HERO & COUNTDOWN                                   -->
+        <!-- ===================================================== -->
+        <section id="hero" class="relative px-6 pt-12 pb-10 text-center">
+            <div class="washi-tape washi-terracotta top-3 left-4 -rotate-6"></div>
+            <div class="washi-tape washi-sage top-4 right-6 rotate-6"></div>
+
+            <span class="inline-block font-hand text-xl text-terracotta font-semibold mb-1">The Love Journal of</span>
+            <h1 class="font-serif text-5xl font-bold text-ink tracking-tight leading-none mb-2">
+                Farel <span class="font-hand text-sage text-5xl font-normal mx-1">&</span> Nadya
+            </h1>
+            <p class="text-xs uppercase tracking-[0.22em] text-muted font-medium mb-6">Minggu, 18 Juli 2027</p>
+
+            <!-- Foto Hero Polaroid -->
+            <div class="polaroid max-w-[260px] mx-auto -rotate-2 mb-7 relative">
+                <div class="washi-tape washi-sage -top-3 left-1/2 -translate-x-1/2 rotate-2 w-24 h-5"></div>
+                <div class="w-full h-64 overflow-hidden rounded-sm bg-paper">
+                    <img src="images/countdown.webp" alt="Farel & Nadya" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/500x600/EAE3D7/5F705D?text=Farel+%26+Nadya'">
+                </div>
+                <p class="font-hand text-2xl text-ink mt-2">Two hearts, one story</p>
+            </div>
+
+            <!-- Kutipan -->
+            <blockquote class="bg-white/80 rounded-xl p-4 border border-dashed border-sage/40 text-xs leading-relaxed text-muted italic mb-6 shadow-sm">
+                "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya."
+                <span class="block mt-1.5 font-semibold text-sage-dark not-italic">— QS. Ar-Rum: 21</span>
+            </blockquote>
+
+            <!-- Countdown Real-Time -->
+            <div class="grid grid-cols-4 gap-2 mb-5">
+                <div class="bg-white rounded-xl py-3 px-1 shadow-sm border border-ink/5 transform -rotate-1">
+                    <span id="cd-days" class="block font-serif text-2xl font-bold text-sage-dark">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-muted">Hari</span>
+                </div>
+                <div class="bg-note rounded-xl py-3 px-1 shadow-sm border border-ink/5 transform rotate-1">
+                    <span id="cd-hours" class="block font-serif text-2xl font-bold text-ink">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-muted">Jam</span>
+                </div>
+                <div class="bg-white rounded-xl py-3 px-1 shadow-sm border border-ink/5 transform -rotate-1">
+                    <span id="cd-mins" class="block font-serif text-2xl font-bold text-terracotta">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-muted">Menit</span>
+                </div>
+                <div class="bg-note-sage rounded-xl py-3 px-1 shadow-sm border border-ink/5 transform rotate-1">
+                    <span id="cd-secs" class="block font-serif text-2xl font-bold text-sage-dark">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-muted">Detik</span>
+                </div>
+            </div>
+
+            <!-- Tombol Save the Date (.ics) -->
+            <button id="save-date-btn" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark active:scale-95 text-white text-xs font-semibold px-5 py-3 rounded-full shadow-md transition-all cursor-pointer">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                <span>Save the Date ke Kalender</span>
+            </button>
+        </section>
+
+        <!-- Divider Garis Sobekan Halus -->
+        <div class="px-8 my-2 flex items-center gap-3 text-sage/40">
+            <div class="h-[1px] flex-1 border-t border-dashed border-sage/40"></div>
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <div class="h-[1px] flex-1 border-t border-dashed border-sage/40"></div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- 3. PROFIL MEMPELAI                                    -->
+        <!-- ===================================================== -->
+        <section id="couple" class="px-6 py-10 reveal">
+            <div class="text-center mb-8">
+                <span class="font-hand text-2xl text-terracotta">Meet the Couple</span>
+                <h2 class="font-serif text-3xl font-bold text-ink">Mempelai</h2>
+            </div>
+
+            <div class="space-y-10">
+                <!-- Mempelai Pria -->
+                <div class="polaroid max-w-[290px] mx-auto -rotate-2 relative">
+                    <div class="washi-tape washi-sage -top-3 left-8 -rotate-6 w-24 h-5"></div>
+                    <div class="w-full h-64 overflow-hidden rounded-sm bg-paper mb-3">
+                        <img src="images/pria.webp" alt="Farel Pratama" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/EAE3D7/5F705D?text=Farel'">
+                    </div>
+                    <div class="text-center px-2">
+                        <span class="font-hand text-lg text-sage-dark font-semibold">The Groom</span>
+                        <h3 class="font-serif text-2xl font-bold text-ink">Farel Pratama</h3>
+                        <p class="text-xs text-muted mt-1.5 leading-relaxed">
+                            Putra pertama dari<br>
+                            <span class="font-medium text-ink">Bpk. Hendra Pratama & Ibu Rina Wijaya</span>
+                        </p>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold bg-paper hover:bg-sage hover:text-white text-ink px-3.5 py-1.5 rounded-full border border-ink/10 transition-colors">
+                            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                            <span>@farelpratama</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Simbol Ampersand -->
+                <div class="text-center -my-4">
+                    <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-note-pink font-hand text-4xl text-terracotta shadow-sm border border-ink/5">&</span>
+                </div>
+
+                <!-- Mempelai Wanita -->
+                <div class="polaroid max-w-[290px] mx-auto rotate-2 relative">
+                    <div class="washi-tape washi-terracotta -top-3 right-8 rotate-6 w-24 h-5"></div>
+                    <div class="w-full h-64 overflow-hidden rounded-sm bg-paper mb-3">
+                        <img src="images/wanita.webp" alt="Nadya Azzahra" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/EAE3D7/C87D65?text=Nadya'">
+                    </div>
+                    <div class="text-center px-2">
+                        <span class="font-hand text-lg text-terracotta font-semibold">The Bride</span>
+                        <h3 class="font-serif text-2xl font-bold text-ink">Nadya Azzahra</h3>
+                        <p class="text-xs text-muted mt-1.5 leading-relaxed">
+                            Putri kedua dari<br>
+                            <span class="font-medium text-ink">Bpk. Agus Santoso & Ibu Dewi Lestari</span>
+                        </p>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold bg-paper hover:bg-terracotta hover:text-white text-ink px-3.5 py-1.5 rounded-full border border-ink/10 transition-colors">
+                            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                            <span>@nadyaazzahra</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 4. DETAIL ACARA (AKAD & RESEPSI)                      -->
+        <!-- ===================================================== -->
+        <section id="event" class="px-6 py-10 reveal">
+            <div class="text-center mb-8">
+                <span class="font-hand text-2xl text-terracotta">When & Where</span>
+                <h2 class="font-serif text-3xl font-bold text-ink">Rangkaian Acara</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Akad Nikah -->
+                <div class="sticky-note bg-white rounded-sm p-6 border-t-4 border-sage transform -rotate-1 relative">
+                    <div class="washi-tape washi-sage -top-3 left-1/2 -translate-x-1/2 rotate-1 w-24 h-5"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-serif text-2xl font-bold text-sage-dark">Akad Nikah</h3>
+                        <i data-lucide="heart-handshake" class="w-6 h-6 text-sage"></i>
+                    </div>
+                    <div class="space-y-2.5 text-xs text-ink border-y border-dashed border-ink/15 py-3.5 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="calendar" class="w-4 h-4 text-terracotta shrink-0"></i>
+                            <span class="font-medium">Minggu, 18 Juli 2027</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-terracotta shrink-0"></i>
+                            <span>08.00 – 10.00 WITA</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+                            <span><strong>Masjid Al-Markaz Garden Hall</strong><br><span class="text-muted">Jl. Masjid Raya No. 57, Makassar</span></span>
+                        </div>
+                    </div>
+                    <a href="https://maps.google.com/?q=Makassar" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-white text-xs font-semibold py-2.5 rounded-full transition-colors">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                        <span>Buka Google Maps</span>
+                    </a>
+                </div>
+
+                <!-- Resepsi -->
+                <div class="sticky-note bg-note rounded-sm p-6 border-t-4 border-terracotta transform rotate-1 relative">
+                    <div class="washi-tape washi-terracotta -top-3 left-1/2 -translate-x-1/2 -rotate-2 w-24 h-5"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-serif text-2xl font-bold text-terracotta-dark">Resepsi</h3>
+                        <i data-lucide="wine" class="w-6 h-6 text-terracotta"></i>
+                    </div>
+                    <div class="space-y-2.5 text-xs text-ink border-y border-dashed border-ink/15 py-3.5 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="calendar" class="w-4 h-4 text-sage-dark shrink-0"></i>
+                            <span class="font-medium">Minggu, 18 Juli 2027</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-sage-dark shrink-0"></i>
+                            <span>11.00 – 15.00 WITA</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-sage-dark shrink-0 mt-0.5"></i>
+                            <span><strong>Taman Harmoni Ballroom</strong><br><span class="text-muted">Jl. Metro Tanjung Bunga, Makassar</span></span>
+                        </div>
+                    </div>
+                    <a href="https://maps.google.com/?q=Tanjung+Bunga+Makassar" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white text-xs font-semibold py-2.5 rounded-full transition-colors">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                        <span>Buka Google Maps</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 5. LOVE STORY (JURNAL CERITA)                         -->
+        <!-- ===================================================== -->
+        <section id="story" class="px-6 py-10 reveal">
+            <div class="text-center mb-8">
+                <span class="font-hand text-2xl text-sage-dark">Pages of Our Memory</span>
+                <h2 class="font-serif text-3xl font-bold text-ink">Jurnal Cerita</h2>
+            </div>
+
+            <div class="relative pl-6 border-l-2 border-dashed border-sage/50 space-y-6">
+                <!-- Momen 1 -->
+                <div class="relative bg-white p-4 rounded-xl shadow-sm border border-ink/5 transform -rotate-1 hover:rotate-0 transition-transform">
+                    <span class="absolute -left-[33px] top-4 w-4 h-4 rounded-full bg-sage border-4 border-cream"></span>
+                    <span class="inline-block font-hand text-lg font-bold text-terracotta">Oktober 2021 — Pertama Bertemu</span>
+                    <h4 class="font-serif font-bold text-base text-ink mb-1">Kedai Kopi Sudut Kota</h4>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Bermula dari sebuah acara komunitas desain di akhir pekan, kami tak sengaja berbagi meja yang sama dan obrolan tentang buku serta kopi mengalir tanpa henti.
+                    </p>
+                </div>
+
+                <!-- Momen 2 -->
+                <div class="relative bg-note p-4 rounded-xl shadow-sm border border-ink/5 transform rotate-1 hover:rotate-0 transition-transform">
+                    <span class="absolute -left-[33px] top-4 w-4 h-4 rounded-full bg-terracotta border-4 border-cream"></span>
+                    <span class="inline-block font-hand text-lg font-bold text-sage-dark">Maret 2022 — Jadian</span>
+                    <h4 class="font-serif font-bold text-base text-ink mb-1">Satu Payung di Bawah Hujan</h4>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Di sore yang gerimis sepulang kerja, kami sepakat untuk mulai berjalan beriringan sebagai pasangan dan saling mendukung setiap mimpi kecil kami.
+                    </p>
+                </div>
+
+                <!-- Momen 3 -->
+                <div class="relative bg-note-sage p-4 rounded-xl shadow-sm border border-ink/5 transform -rotate-1 hover:rotate-0 transition-transform">
+                    <span class="absolute -left-[33px] top-4 w-4 h-4 rounded-full bg-sage border-4 border-cream"></span>
+                    <span class="inline-block font-hand text-lg font-bold text-terracotta">Januari 2027 — Lamaran</span>
+                    <h4 class="font-serif font-bold text-base text-ink mb-1">Restu Dua Keluarga</h4>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Dengan niat baik dan doa kedua orang tua, Farel datang meminang Nadya dalam suasana hangat bersama keluarga besar.
+                    </p>
+                </div>
+
+                <!-- Momen 4 -->
+                <div class="relative bg-white p-4 rounded-xl shadow-sm border border-ink/5 transform rotate-1 hover:rotate-0 transition-transform">
+                    <div class="washi-tape washi-terracotta -top-2.5 right-4 rotate-3 w-16 h-4"></div>
+                    <span class="absolute -left-[33px] top-4 w-4 h-4 rounded-full bg-terracotta border-4 border-cream"></span>
+                    <span class="inline-block font-hand text-lg font-bold text-sage-dark">18 Juli 2027 — Hari Bahagia</span>
+                    <h4 class="font-serif font-bold text-base text-ink mb-1">Awal dari Selamanya</h4>
+                    <p class="text-xs text-muted leading-relaxed">
+                        InsyaAllah menjadi hari dimulainya babak baru perjalanan hidup kami dalam ikatan suci pernikahan.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 6. GALERI FOTO POLAROID & LIGHTBOX                    -->
+        <!-- ===================================================== -->
+        <section id="gallery" class="px-6 py-10 reveal">
+            <div class="text-center mb-8">
+                <span class="font-hand text-2xl text-sage-dark">Captured Moments</span>
+                <h2 class="font-serif text-3xl font-bold text-ink">Galeri Polaroid</h2>
+                <p class="text-[11px] text-muted mt-1">Ketuk foto untuk melihat ukuran penuh</p>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-2 gap-4">
+                <!-- Gallery will be populated dynamically by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox-modal" class="fixed inset-0 z-50 bg-ink/85 backdrop-blur-sm hidden items-center justify-center p-5" onclick="closeLightbox()">
+            <div class="relative max-w-sm w-full polaroid p-3 pb-10 rotate-0" onclick="event.stopPropagation()">
+                <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center shadow-md cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[65vh] object-cover rounded-sm">
+                <p id="lightbox-caption" class="font-hand text-2xl text-center text-ink mt-3"></p>
+            </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- 7. AMPLOP DIGITAL (WEDDING GIFT)                      -->
+        <!-- ===================================================== -->
+        <section id="gift" class="px-6 py-10 reveal">
+            <div class="text-center mb-6">
+                <span class="font-hand text-2xl text-terracotta">Wedding Gift</span>
+                <h2 class="font-serif text-3xl font-bold text-ink">Amplop Digital</h2>
+                <p class="text-xs text-muted mt-1.5 max-w-xs mx-auto leading-relaxed">
+                    Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika ingin memberi tanda kasih, dapat melalui kartu di bawah ini.
+                </p>
+            </div>
+
+            <!-- Saku Amplop Kertas -->
+            <div class="space-y-4">
+                <!-- Kartu BCA -->
+                <div class="relative bg-white rounded-xl p-5 shadow-md border border-sage/20 overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-sage/10 rounded-bl-full -mr-6 -mt-6"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-serif font-bold text-lg text-sage-dark tracking-wide">BCA</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-muted bg-paper px-2.5 py-0.5 rounded-full">Transfer Bank</span>
+                    </div>
+                    <p class="font-mono text-xl font-bold tracking-wider text-ink mb-0.5">8270 1234 5678</p>
+                    <p class="text-xs text-muted mb-4">a.n. Farel Pratama</p>
+                    <button onclick="copyText('827012345678', 'Nomor rekening BCA')" class="inline-flex items-center gap-1.5 bg-sage hover:bg-sage-dark text-white text-xs font-medium px-4 py-2 rounded-full transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Salin Nomor</span>
+                    </button>
+                </div>
+
+                <!-- Kartu Mandiri -->
+                <div class="relative bg-white rounded-xl p-5 shadow-md border border-terracotta/20 overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-terracotta/10 rounded-bl-full -mr-6 -mt-6"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-serif font-bold text-lg text-terracotta-dark tracking-wide">Mandiri</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-muted bg-paper px-2.5 py-0.5 rounded-full">Transfer Bank</span>
+                    </div>
+                    <p class="font-mono text-xl font-bold tracking-wider text-ink mb-0.5">1520 0098 7654 3</p>
+                    <p class="text-xs text-muted mb-4">a.n. Nadya Azzahra</p>
+                    <button onclick="copyText('1520009876543', 'Nomor rekening Mandiri')" class="inline-flex items-center gap-1.5 bg-terracotta hover:bg-terracotta-dark text-white text-xs font-medium px-4 py-2 rounded-full transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Salin Nomor</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 8. BUKU TAMU & RSVP (LOCALSTORAGE)                    -->
+        <!-- ===================================================== -->
+        <section id="rsvp" class="px-6 py-10 reveal">
+            <div class="text-center mb-6">
+                <span class="font-hand text-2xl text-sage-dark">Wishes & RSVP</span>
+                <h2 class="font-serif text-3xl font-bold text-ink">Buku Tamu</h2>
+                <p class="text-xs text-muted mt-1">Tinggalkan doa & konfirmasi kehadiranmu di sini</p>
+            </div>
+
+            <!-- Form RSVP -->
+            <form id="rsvp-form" class="bg-white rounded-2xl p-5 shadow-md border border-ink/5 space-y-3.5 mb-8 relative">
+                <div class="washi-tape washi-cream -top-3 left-1/2 -translate-x-1/2 rotate-1 w-24 h-5"></div>
+                <div>
+                    <label for="rsvp-name" class="block text-[11px] font-semibold text-ink mb-1">Nama Lengkap</label>
+                    <input type="text" id="rsvp-name" required placeholder="Contoh: Rian & Keluarga" class="w-full text-xs bg-cream border border-ink/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage/50">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="rsvp-status" class="block text-[11px] font-semibold text-ink mb-1">Kehadiran</label>
+                        <select id="rsvp-status" class="w-full text-xs bg-cream border border-ink/15 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage/50">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                            <option value="Masih Ragu">Masih Ragu</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rsvp-count" class="block text-[11px] font-semibold text-ink mb-1">Jumlah Tamu</label>
+                        <select id="rsvp-count" class="w-full text-xs bg-cream border border-ink/15 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage/50">
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                            <option value="3">3 Orang</option>
+                            <option value="4">4 Orang</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="rsvp-message" class="block text-[11px] font-semibold text-ink mb-1">Ucapan & Doa</label>
+                    <textarea id="rsvp-message" rows="3" required placeholder="Tulis doa terbaik untuk Farel & Nadya..." class="w-full text-xs bg-cream border border-ink/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage/50 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-sage hover:bg-sage-dark active:scale-95 text-white text-xs font-semibold py-3 rounded-full shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    <span>Kirim Ucapan & RSVP</span>
+                </button>
+            </form>
+
+            <!-- Daftar Ucapan (Sticky Notes Grid) -->
+            <div id="wishes-list" class="space-y-3.5"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 10. FOOTER PROMOSI                                    -->
+        <!-- ===================================================== -->
+        <footer class="relative mt-0 py-6 px-5 pb-6 overflow-hidden">
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 -z-10">
+                <div class="absolute top-0 left-1/4 w-48 h-48 rounded-full bg-sage/10 blur-3xl"></div>
+                <div class="absolute bottom-0 right-1/4 w-48 h-48 rounded-full bg-terracotta/10 blur-3xl"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- Main Footer Content -->
+                <div class="bg-white/70 backdrop-blur-md rounded-3xl p-5 sm:p-6 text-center shadow-lg border border-sage/20 reveal">
+                    <!-- Thank You Message -->
+                    <p class="font-hand text-2xl text-ink mb-1">Thank you for being part of our story!</p>
+                    <p class="text-[11px] text-muted mb-4">Farel Pratama & Nadya Azzahra • 18 Juli 2027</p>
+
+                    <!-- Decorative Line Top -->
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <span class="h-[1px] w-8 bg-sage/40"></span>
+                        <svg class="w-6 h-5 text-sage-dark" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 20 C 20 18, 34 14, 58 12" />
+                            <path d="M22 17 C 18 8, 24 4, 30 10 C 28 14, 25 16, 22 17 Z" />
+                            <path d="M34 14 C 30 22, 36 28, 42 20 C 39 17, 37 15, 34 14 Z" />
+                            <path d="M46 13 C 44 5, 50 3, 54 9 C 51 11, 49 12, 46 13 Z" />
+                        </svg>
+                        <span class="h-[1px] w-8 bg-sage/40"></span>
+                    </div>
+
+                    <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-sage-dark mb-2">
+                        Undangan Digital Oleh
+                    </p>
+
+                    <!-- Logo -->
+                    <div class="mb-2 flex justify-center" style="animation: floatSlow 3s ease-in-out infinite;">
+                        <img 
+                            src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-glassmorphism@main/images/logo%20footer.webp" 
+                            alt="Zalsa Invitation Logo" 
+                            class="h-10 sm:h-12 w-auto object-contain hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                            onerror="this.style.display='none'"
+                        >
+                    </div>
+
+                    <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink mb-0.5">
+                        ZALSA INVITATION
+                    </h3>
+                    <p class="text-[10px] sm:text-xs text-muted font-medium mb-3">
+                        Undangan Cetak &amp; Digital
+                    </p>
+
+                    <!-- Social Media Buttons -->
+                    <div class="flex items-center justify-center gap-2">
+                        <!-- WhatsApp Button -->
+                        <a
+                            href="https://wa.me/6282144006756?text=Halo%20ZalsaInvitation,%20saya%20tertarik%20membuat%20undangan%20digital%20tema%20Scrapbook!"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] hover:bg-[#20BA5A] active:scale-[0.98] text-white font-semibold text-[11px] px-4 py-2 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+                        >
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                            <span class="hidden sm:inline">WhatsApp</span>
+                        </a>
+
+                        <!-- Instagram Button -->
+                        <a
+                            href="https://instagram.com/zalsa_invitation"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FD1D1D] hover:from-[#7232A8] hover:via-[#C72C5E] hover:to-[#E01A1A] active:scale-[0.98] text-white font-semibold text-[11px] px-4 py-2 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+                        >
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            <span class="hidden sm:inline">Instagram</span>
+                        </a>
+                    </div>
+
+                    <!-- Decorative Line Bottom -->
+                    <div class="flex items-center justify-center gap-2 mt-4 mb-2">
+                        <span class="h-[1px] w-12 bg-sage/30"></span>
+                        <i data-lucide="heart" class="w-3 h-3 text-terracotta"></i>
+                        <span class="h-[1px] w-12 bg-sage/30"></span>
+                    </div>
+
+                    <!-- Copyright -->
+                    <p class="text-[9px] text-muted">
+                        &copy; <span id="footer-year">2027</span> Zalsa Invitation. Made with love.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ===================================================== -->
+        <!-- 9b. FLOATING BOTTOM NAVIGATION BAR                    -->
+        <!-- ===================================================== -->
+        <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[400px] bg-white/90 backdrop-blur-md border border-ink/10 rounded-full shadow-lg px-3 py-2 flex items-center justify-around">
+            <a href="#hero" class="flex flex-col items-center gap-0.5 text-muted hover:text-sage-dark transition-colors p-1">
+                <i data-lucide="home" class="w-4 h-4"></i>
+                <span class="text-[9px] font-medium">Home</span>
+            </a>
+            <a href="#couple" class="flex flex-col items-center gap-0.5 text-muted hover:text-sage-dark transition-colors p-1">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+                <span class="text-[9px] font-medium">Couple</span>
+            </a>
+            <a href="#event" class="flex flex-col items-center gap-0.5 text-muted hover:text-sage-dark transition-colors p-1">
+                <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                <span class="text-[9px] font-medium">Acara</span>
+            </a>
+            <a href="#gallery" class="flex flex-col items-center gap-0.5 text-muted hover:text-sage-dark transition-colors p-1">
+                <i data-lucide="image" class="w-4 h-4"></i>
+                <span class="text-[9px] font-medium">Galeri</span>
+            </a>
+            <a href="#rsvp" class="flex flex-col items-center gap-0.5 text-muted hover:text-sage-dark transition-colors p-1">
+                <i data-lucide="message-square-heart" class="w-4 h-4"></i>
+                <span class="text-[9px] font-medium">RSVP</span>
+            </a>
+        </nav>
+
+        <!-- Toast Notifikasi -->
+        <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-note"></i>
+            <span id="toast-msg">Berhasil disalin!</span>
+        </div>
+
+    </div>
+
+    <!-- Script utama (non-module) untuk fungsi dasar -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // 1. Ambil nama tamu dinamis dari parameter URL (?to=Nama+Tamu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestParam = urlParams.get('to');
+        if (guestParam) {
+            document.getElementById('guest-name').textContent = guestParam;
+            document.getElementById('rsvp-name').value = guestParam;
+        }
+
+        // 2. Musik latar dari file audio lokal
+        let isPlaying = false;
+        let audioPlayer = null;
+
+        function initAudio() {
+            if (audioPlayer) return;
+            
+            audioPlayer = new Audio('audio/Bruno Mars - Marry You.mp3');
+            audioPlayer.loop = true;
+            audioPlayer.volume = 0.5; // 50% volume
+            
+            // Fade in effect
+            audioPlayer.addEventListener('play', () => {
+                let vol = 0;
+                audioPlayer.volume = 0;
+                const fadeIn = setInterval(() => {
+                    if (vol < 0.5) {
+                        vol += 0.05;
+                        audioPlayer.volume = Math.min(vol, 0.5);
+                    } else {
+                        clearInterval(fadeIn);
+                    }
+                }, 100);
+            });
+        }
+
+        async function toggleAudio() {
+            try {
+                initAudio();
+                const iconEl = document.getElementById('audio-icon');
+                
+                if (!isPlaying) {
+                    await audioPlayer.play();
+                    isPlaying = true;
+                    iconEl.classList.add('spin-slow');
+                    iconEl.setAttribute('data-lucide', 'disc-3');
+                } else {
+                    audioPlayer.pause();
+                    isPlaying = false;
+                    iconEl.classList.remove('spin-slow');
+                    iconEl.setAttribute('data-lucide', 'volume-x');
+                }
+                lucide.createIcons();
+            } catch (e) {
+                console.warn('Audio belum dapat diputar:', e);
+            }
+        }
+
+        document.getElementById('audio-toggle').addEventListener('click', toggleAudio);
+
+        // 3. Buka Cover Modal
+        document.getElementById('open-invitation-btn').addEventListener('click', () => {
+            const cover = document.getElementById('cover-modal');
+            cover.style.opacity = '0';
+            cover.style.transform = 'translateY(-30px)';
+            cover.style.pointerEvents = 'none';
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 650);
+
+            document.getElementById('audio-toggle').classList.remove('hidden');
+            
+            // Auto-play musik setelah user interaction
+            toggleAudio();
+        });
+
+        // Efek tilt halus pada polaroid cover saat kursor diarahkan (desktop)
+        const coverWrapper = document.getElementById('cover-tilt-wrapper');
+        const coverPolaroid = document.getElementById('cover-polaroid');
+        if (coverWrapper && coverPolaroid) {
+            coverWrapper.addEventListener('mousemove', (e) => {
+                const rect = coverPolaroid.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                const rotateY = x * 8;
+                const rotateX = -y * 8;
+                coverPolaroid.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotate(0.5deg) scale(1.015)`;
+            });
+            coverWrapper.addEventListener('mouseleave', () => {
+                coverPolaroid.style.transform = 'rotate(1.5deg)';
+            });
+        }
+
+        // 4. Countdown Real-Time menuju 18 Juli 2027 08:00 WITA
+        const targetDate = new Date('2027-07-18T08:00:00+08:00').getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 5. Unduh File Kalender (.ics)
+        document.getElementById('save-date-btn').addEventListener('click', () => {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//ZalsaInvitation//Scrapbook Wedding//ID',
+                'BEGIN:VEVENT',
+                'DTSTART:20270718T000000Z',
+                'DTEND:20270718T070000Z',
+                'SUMMARY:Pernikahan Farel & Nadya',
+                'DESCRIPTION:Akad Nikah & Resepsi Pernikahan Farel Pratama & Nadya Azzahra',
+                'LOCATION:Taman Harmoni Ballroom, Jl. Metro Tanjung Bunga, Makassar',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Pernikahan-Farel-Nadya.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('File kalender (.ics) berhasil diunduh!');
+        });
+
+        // 6. Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger animations untuk children elements
+                    const animatedElements = entry.target.querySelectorAll('[data-animate]');
+                    animatedElements.forEach((el, index) => {
+                        setTimeout(() => {
+                            const animationType = el.getAttribute('data-animate');
+                            el.classList.add(animationType);
+                        }, index * 100);
+                    });
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Enhanced animation observer untuk elemen spesifik
+        const enhancedObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animasi untuk polaroid cards
+                    if (entry.target.classList.contains('polaroid')) {
+                        entry.target.style.opacity = '0';
+                        entry.target.style.transform = 'translateY(30px) rotate(' + entry.target.style.transform.match(/rotate\((.*?)\)/)?.[1] + ')';
+                        setTimeout(() => {
+                            entry.target.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = entry.target.style.transform.replace(/translateY\(.*?\)/, 'translateY(0)');
+                        }, 100);
+                    }
+                    
+                    // Animasi untuk countdown boxes
+                    if (entry.target.closest('.grid.grid-cols-4')) {
+                        const boxes = entry.target.querySelectorAll('.grid > div');
+                        boxes.forEach((box, i) => {
+                            setTimeout(() => {
+                                box.style.opacity = '0';
+                                box.style.transform = 'scale(0.5)';
+                                setTimeout(() => {
+                                    box.style.transition = 'all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                                    box.style.opacity = '1';
+                                    box.style.transform = 'scale(1)';
+                                }, 50);
+                            }, i * 100);
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe polaroid elements
+        document.querySelectorAll('.polaroid').forEach(el => enhancedObserver.observe(el));
+        
+        // Observe countdown
+        const countdownGrid = document.querySelector('.grid.grid-cols-4');
+        if (countdownGrid) enhancedObserver.observe(countdownGrid);
+
+        // 6b. Dynamic Gallery - Load all images from folder
+        function initGallery() {
+            // Daftar semua foto yang ada di folder images (kecuali logo footer)
+            const galleryImages = [
+                { filename: '2.webp', caption: 'Moment Bahagia' },
+                { filename: '3.webp', caption: 'Senyuman Indah' },
+                { filename: '4.webp', caption: 'Kebersamaan' },
+                { filename: '5.webp', caption: 'Cinta Sejati' },
+                { filename: '7.webp', caption: 'Keceriaan' },
+                { filename: '8.webp', caption: 'Menuju Selamanya' },
+                { filename: 'countdown.webp', caption: 'Two Hearts, One Story' },
+                { filename: 'cover.webp', caption: 'Save Our Date' },
+                { filename: 'pria.webp', caption: 'The Groom' },
+                { filename: 'wanita.webp', caption: 'The Bride' }
+            ];
+
+            // Rotasi class untuk variasi tampilan
+            const rotations = ['-rotate-2', 'rotate-3', 'rotate-2', '-rotate-3', '-rotate-1', 'rotate-2', '-rotate-2', 'rotate-1', 'rotate-3', '-rotate-1'];
+            const marginTops = ['', 'mt-4', '', 'mt-3', '', 'mt-5', '', 'mt-2', 'mt-4', 'mt-3'];
+
+            const galleryGrid = document.getElementById('gallery-grid');
+            
+            galleryImages.forEach((img, index) => {
+                const rotation = rotations[index % rotations.length];
+                const marginTop = marginTops[index % marginTops.length];
+                
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = `polaroid pb-6 p-2 ${rotation} ${marginTop} cursor-pointer text-left`;
+                button.onclick = function() {
+                    openLightbox(this.querySelector('img').src, img.caption);
+                };
+                
+                button.innerHTML = `
+                    <div class="w-full h-36 overflow-hidden rounded-sm bg-paper">
+                        <img src="images/${img.filename}" alt="${img.caption}" class="w-full h-full object-cover" onerror="this.parentElement.parentElement.style.display='none'">
+                    </div>
+                    <p class="font-hand text-sm text-center text-ink mt-1.5">${img.caption}</p>
+                `;
+                
+                galleryGrid.appendChild(button);
+            });
+        }
+
+        // Initialize gallery
+        initGallery();
+
+        // 7. Lightbox Galeri
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 8. Salin Teks (execCommand agar aman di iFrame) + Toast
+        function copyText(text, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} berhasil disalin!`);
+            } catch (err) {
+                showToast('Gagal menyalin nomor.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, 8px)';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 0)';
+            }, 2500);
+        }
+
+        // 10. Footer - Auto-update tahun copyright
+        const eventYear = new Date('2027-07-18T08:30:00+07:00').getFullYear();
+        const footerYearEl = document.getElementById('footer-year');
+        if (footerYearEl) footerYearEl.textContent = eventYear;
+    </script>
+
+    <!-- Script Firebase (Module) -->
+    <script type="module">
+        // 9. Buku Tamu & RSVP dengan Firebase Realtime Database
+        // Import Firebase modules
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, push, onValue, query, orderByChild, limitToLast } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDCYeUK7z38iqSg6CvgtJvQcx7ss0fX8O0",
+            authDomain: "zalsainvitation-scrapbook.firebaseapp.com",
+            databaseURL: "https://zalsainvitation-scrapbook-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "zalsainvitation-scrapbook",
+            storageBucket: "zalsainvitation-scrapbook.firebasestorage.app",
+            messagingSenderId: "295376639176",
+            appId: "1:295376639176:web:7731e6bb44fe779af341fd"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const rsvpRef = ref(database, 'rsvp');
+
+        const noteColors = ['bg-note', 'bg-note-sage', 'bg-note-pink', 'bg-white'];
+        const rotations = ['-rotate-1', 'rotate-1', '-rotate-1', 'rotate-1'];
+
+        function formatTimeAgo(timestamp) {
+            const now = Date.now();
+            const diff = now - timestamp;
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+
+            if (minutes < 1) return 'Baru saja';
+            if (minutes < 60) return `${minutes} menit lalu`;
+            if (hours < 24) return `${hours} jam lalu`;
+            return `${days} hari lalu`;
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function renderWishes() {
+            const list = document.getElementById('wishes-list');
+            
+            // Listen to Firebase real-time updates
+            const rsvpQuery = query(rsvpRef, orderByChild('timestamp'), limitToLast(50));
+            
+            onValue(rsvpQuery, (snapshot) => {
+                list.innerHTML = '';
+                const wishes = [];
+                
+                snapshot.forEach((childSnapshot) => {
+                    wishes.push({
+                        id: childSnapshot.key,
+                        ...childSnapshot.val()
+                    });
+                });
+
+                // Reverse to show newest first
+                wishes.reverse();
+
+                if (wishes.length === 0) {
+                    list.innerHTML = '<p class="text-center text-muted text-sm py-8">Belum ada ucapan. Jadilah yang pertama! 💌</p>';
+                    return;
+                }
+
+                wishes.forEach((item, index) => {
+                    const colorClass = noteColors[index % noteColors.length];
+                    const rotClass = rotations[index % rotations.length];
+                    const badgeColor = item.status === 'Hadir'
+                        ? 'bg-sage/20 text-sage-dark'
+                        : (item.status === 'Tidak Hadir' ? 'bg-terracotta/20 text-terracotta-dark' : 'bg-ink/10 text-muted');
+
+                    const timeAgo = formatTimeAgo(item.timestamp);
+
+                    const card = document.createElement('div');
+                    card.className = `sticky-note ${colorClass} ${rotClass} rounded-sm p-4 border border-ink/5 transition-transform hover:rotate-0`;
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <div>
+                                <h4 class="font-serif font-bold text-sm text-ink">${escapeHtml(item.name)}</h4>
+                                <span class="text-[10px] text-muted">${timeAgo}</span>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor} shrink-0">
+                                ${escapeHtml(item.status)}${item.status === 'Hadir' ? ` (${escapeHtml(item.guestCount)})` : ''}
+                            </span>
+                        </div>
+                        <p class="text-xs text-ink leading-relaxed">${escapeHtml(item.message)}</p>
+                    `;
+                    list.appendChild(card);
+                });
+            }, (error) => {
+                console.error('Error loading wishes:', error);
+                list.innerHTML = '<p class="text-center text-terracotta text-sm py-8">⚠️ Gagal memuat ucapan. Coba refresh halaman.</p>';
+            });
+        }
+
+        // Form submit handler with Firebase
+        document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i data-lucide="loader" class="w-3.5 h-3.5 animate-spin"></i> <span>Mengirim...</span>';
+            if (window.lucide) lucide.createIcons();
+
+            const name = document.getElementById('rsvp-name').value.trim();
+            const status = document.getElementById('rsvp-status').value;
+            const guestCount = document.getElementById('rsvp-count').value;
+            const message = document.getElementById('rsvp-message').value.trim();
+
+            if (!name || !message) {
+                showToast('⚠️ Mohon isi nama dan ucapan!');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            try {
+                // Push data to Firebase
+                await push(rsvpRef, {
+                    name: name,
+                    status: status,
+                    guestCount: guestCount,
+                    message: message,
+                    timestamp: Date.now()
+                });
+
+                // Clear form
+                document.getElementById('rsvp-message').value = '';
+                
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                if (window.lucide) lucide.createIcons();
+                
+                showToast('✨ Terima kasih! Ucapanmu telah tertempel.');
+            } catch (error) {
+                console.error('Error submitting RSVP:', error);
+                showToast('❌ Gagal mengirim. Coba lagi!');
+                
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                if (window.lucide) lucide.createIcons();
+            }
+        });
+
+        // Initialize wishes rendering
+        renderWishes();
+    </script>
+</body>
+</html>
