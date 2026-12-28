@@ -384,9 +384,10 @@
                             <!-- Area Foto Portrait Dominan (Jernih, Tanpa Overlay Gelap) -->
                             <div class="w-full aspect-[4/5] max-h-[52dvh] overflow-hidden rounded-[2px] bg-paper ring-1 ring-black/5">
                                 <img
-                                    src="images/cover.webp"
+                                    src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-scrapbook@main/images/cover.webp"
                                     alt="Farel & Nadya Prewedding"
                                     class="w-full h-full object-cover object-top ken-burns brightness-[1.03] contrast-[1.04] saturate-[1.06]"
+                                    loading="eager"
                                     onerror="this.src='https://placehold.co/600x750/EAE3D7/5F705D?text=Farel+%26+Nadya'"
                                 >
                             </div>
@@ -449,7 +450,7 @@
             <div class="polaroid max-w-[260px] mx-auto -rotate-2 mb-7 relative">
                 <div class="washi-tape washi-sage -top-3 left-1/2 -translate-x-1/2 rotate-2 w-24 h-5"></div>
                 <div class="w-full h-64 overflow-hidden rounded-sm bg-paper">
-                    <img src="images/countdown.webp" alt="Farel & Nadya" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/500x600/EAE3D7/5F705D?text=Farel+%26+Nadya'">
+                    <img src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-scrapbook@main/images/countdown.webp" alt="Farel & Nadya" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/500x600/EAE3D7/5F705D?text=Farel+%26+Nadya'">
                 </div>
                 <p class="font-hand text-2xl text-ink mt-2">Two hearts, one story</p>
             </div>
@@ -508,7 +509,7 @@
                 <div class="polaroid max-w-[290px] mx-auto -rotate-2 relative">
                     <div class="washi-tape washi-sage -top-3 left-8 -rotate-6 w-24 h-5"></div>
                     <div class="w-full h-64 overflow-hidden rounded-sm bg-paper mb-3">
-                        <img src="images/pria.webp" alt="Farel Pratama" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/EAE3D7/5F705D?text=Farel'">
+                        <img src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-scrapbook@main/images/pria.webp" alt="Farel Pratama" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/400x500/EAE3D7/5F705D?text=Farel'">
                     </div>
                     <div class="text-center px-2">
                         <span class="font-hand text-lg text-sage-dark font-semibold">The Groom</span>
@@ -533,7 +534,7 @@
                 <div class="polaroid max-w-[290px] mx-auto rotate-2 relative">
                     <div class="washi-tape washi-terracotta -top-3 right-8 rotate-6 w-24 h-5"></div>
                     <div class="w-full h-64 overflow-hidden rounded-sm bg-paper mb-3">
-                        <img src="images/wanita.webp" alt="Nadya Azzahra" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/EAE3D7/C87D65?text=Nadya'">
+                        <img src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-scrapbook@main/images/wanita.webp" alt="Nadya Azzahra" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/400x500/EAE3D7/C87D65?text=Nadya'">
                     </div>
                     <div class="text-center px-2">
                         <span class="font-hand text-lg text-terracotta font-semibold">The Bride</span>
@@ -934,14 +935,14 @@
             document.getElementById('rsvp-name').value = guestParam;
         }
 
-        // 2. Musik latar dari file audio lokal
+        // 2. Musik latar dari file audio CDN
         let isPlaying = false;
         let audioPlayer = null;
 
         function initAudio() {
             if (audioPlayer) return;
             
-            audioPlayer = new Audio('audio/Bruno Mars - Marry You.mp3');
+            audioPlayer = new Audio('https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-scrapbook@main/audio/Bruno Mars - Marry You.mp3');
             audioPlayer.loop = true;
             audioPlayer.volume = 0.5; // 50% volume
             
@@ -1144,6 +1145,9 @@
                 { filename: 'wanita.webp', caption: 'The Bride' }
             ];
 
+            // Base URL untuk jsDelivr CDN
+            const cdnBase = 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-scrapbook@main/images/';
+
             // Rotasi class untuk variasi tampilan
             const rotations = ['-rotate-2', 'rotate-3', 'rotate-2', '-rotate-3', '-rotate-1', 'rotate-2', '-rotate-2', 'rotate-1', 'rotate-3', '-rotate-1'];
             const marginTops = ['', 'mt-4', '', 'mt-3', '', 'mt-5', '', 'mt-2', 'mt-4', 'mt-3'];
@@ -1163,7 +1167,7 @@
                 
                 button.innerHTML = `
                     <div class="w-full h-36 overflow-hidden rounded-sm bg-paper">
-                        <img src="images/${img.filename}" alt="${img.caption}" class="w-full h-full object-cover" onerror="this.parentElement.parentElement.style.display='none'">
+                        <img src="${cdnBase}${img.filename}" alt="${img.caption}" class="w-full h-full object-cover" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'">
                     </div>
                     <p class="font-hand text-sm text-center text-ink mt-1.5">${img.caption}</p>
                 `;
@@ -1223,6 +1227,86 @@
         const eventYear = new Date('2027-07-18T08:30:00+07:00').getFullYear();
         const footerYearEl = document.getElementById('footer-year');
         if (footerYearEl) footerYearEl.textContent = eventYear;
+
+        // 11. Auto-scroll dengan idle detection
+        let autoScrollInterval = null;
+        let userScrollTimeout = null;
+        let isUserScrolling = false;
+        let scrollSpeed = 2; // pixel per interval (dipercepat dari 1 ke 2)
+        let scrollDelay = 40; // ms between scroll steps (dipercepat dari 50 ke 40)
+
+        function startAutoScroll() {
+            if (autoScrollInterval) return; // sudah berjalan
+            
+            autoScrollInterval = setInterval(() => {
+                if (!isUserScrolling) {
+                    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+                    
+                    if (currentScroll >= maxScroll) {
+                        // Sudah di bawah, scroll kembali ke atas smooth
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        // Scroll ke bawah perlahan
+                        window.scrollBy(0, scrollSpeed);
+                    }
+                }
+            }, scrollDelay);
+        }
+
+        function stopAutoScroll() {
+            if (autoScrollInterval) {
+                clearInterval(autoScrollInterval);
+                autoScrollInterval = null;
+            }
+        }
+
+        // Deteksi scroll manual oleh user
+        let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        window.addEventListener('scroll', () => {
+            const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Cek apakah scroll dilakukan oleh user (bukan auto-scroll)
+            if (Math.abs(currentScrollTop - lastScrollTop) > scrollSpeed * 2) {
+                // User scroll manual terdeteksi
+                isUserScrolling = true;
+                
+                // Reset timeout
+                clearTimeout(userScrollTimeout);
+                
+                // Setelah 5 detik idle, lanjutkan auto-scroll
+                userScrollTimeout = setTimeout(() => {
+                    isUserScrolling = false;
+                }, 5000);
+            }
+            
+            lastScrollTop = currentScrollTop;
+        }, { passive: true });
+
+        // Deteksi touch/wheel untuk stop auto-scroll
+        window.addEventListener('wheel', () => {
+            isUserScrolling = true;
+            clearTimeout(userScrollTimeout);
+            userScrollTimeout = setTimeout(() => {
+                isUserScrolling = false;
+            }, 5000);
+        }, { passive: true });
+
+        window.addEventListener('touchstart', () => {
+            isUserScrolling = true;
+            clearTimeout(userScrollTimeout);
+            userScrollTimeout = setTimeout(() => {
+                isUserScrolling = false;
+            }, 5000);
+        }, { passive: true });
+
+        // Mulai auto-scroll setelah cover dibuka
+        document.getElementById('open-invitation-btn').addEventListener('click', () => {
+            setTimeout(() => {
+                startAutoScroll();
+            }, 1000); // delay 1 detik setelah cover dibuka
+        });
     </script>
 
     <!-- Script Firebase (Module) -->
